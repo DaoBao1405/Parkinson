@@ -1,0 +1,23 @@
+\unnumchapter{Kết luận và hướng phát triển}
+
+\section*{Kết luận}
+
+Tập phân tích chính gồm 163 người (71 đối chứng, 92 Parkinson), với 31\,819 chu kỳ dáng đi trong 675 chuỗi liên tục. Thời điểm tiếp xúc được xác định từ tín hiệu lực bằng ngưỡng kép thích nghi, kết hợp lọc chống rung và giới hạn sinh lý. Các chỉ số được tính riêng cho từng chân rồi lấy trung bình song phương; người tham gia là đơn vị quan sát.
+
+Bốn phát hiện chính của nghiên cứu như sau:
+\begin{enumerate}
+  \item CV toàn bộ và CV trong chuỗi cao hơn ở nhóm Parkinson. Sau khi hiệu chỉnh nghiên cứu nguồn, tuổi, giới tính và tốc độ đi, chênh lệch lần lượt là 1.15 và 1.17 điểm phần trăm ($p = 0.0168$ và $p = 0.0151$).
+  \item Độ bền ngắn hạn AR(1) hiệu chỉnh thấp hơn ở nhóm Parkinson (0.264 so với 0.334, $p = 0.0339$), và khác biệt còn giữ sau khi hiệu chỉnh tốc độ đi ($p = 0.0341$). Thời gian đặc trưng $\tau$ cũng ngắn hơn (0.97 so với 1.28 stride, $p = 0.0067$); kết quả này vẫn có ý nghĩa trong nhóm đạt kiểm tra mô phỏng ($p = 0.0145$).
+  \item Kiểm tra tương thích quan sát--mô phỏng đạt đồng thời AR(1), ACF1 và SD1 ở 148/163 người (90.8\%); trong 155 người đủ điều kiện ánh xạ OU, có 141 người đạt. Trên thang vật lý, tốc độ kéo về $\kappa$ và biên độ khuếch tán $\sigma$ đại diện cho hai đặc trưng phân biệt được, với tương quan $r = 0.433$. DFA không cho thấy khác biệt rõ giữa hai nhóm, còn các kết luận chính được giữ nguyên trong kiểm tra độ nhạy.
+  \item Trong nhóm Parkinson, giai đoạn Hoehn--Yahr tương quan thuận với CV toàn bộ ($\rho = 0.306$, $p = 0.0030$), CV trong chuỗi ($\rho = 0.275$, $p = 0.0079$) và độ khuếch tán vật lý $\sigma$ ($\rho = 0.237$, $p = 0.0253$).
+\end{enumerate}
+
+Tổng thể, kết quả cho thấy việc xem xét đồng thời độ phân tán, cấu trúc phụ thuộc ngắn hạn và đặc trưng lâm sàng giúp mô tả đa chiều dáng đi ở nhóm Parkinson.
+
+\section*{Hướng phát triển}
+
+Trước hết, cần xác minh danh tính cặp bản ghi JuCo26 và JuPt01 với nguồn PhysioNet, sau đó kiểm chứng kết quả trên dữ liệu độc lập có ghi nhận trạng thái dùng thuốc tại thời điểm đo, đặc biệt là trạng thái ON/OFF levodopa.
+
+Tiếp theo, có thể khảo sát mô hình nhiễu không chuẩn hoặc AR bậc cao hơn cho 15 người chưa đạt kiểm tra tương thích, nhằm xác định đặc điểm nào của chuỗi chưa được AR(1) mô tả đầy đủ.
+
+Cuối cùng, cần kết hợp thực nghiệm gây nhiễu chủ động và đo phản ứng theo thời gian để đối chiếu trực tiếp thời gian hồi phục quan sát được với tham số $\tau$. Đây là bước cần thiết trước khi diễn giải $\tau$ như một đại lượng hồi phục lâm sàng.

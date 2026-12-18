@@ -1,0 +1,241 @@
+\chapter{Kết quả và thảo luận}
+
+Các kết quả chính được tính trên tập phân tích gồm 163 người sau khi loại cặp bản ghi JuCo26 và JuPt01 trùng nội dung nhưng khác nhãn. Người tham gia là đơn vị quan sát; chỉ số được tính riêng cho chân trái và chân phải, sau đó lấy trung bình song phương. Bộ dữ liệu đủ 165 người được giữ lại để kiểm tra độ nhạy.
+
+\section{Chất lượng dữ liệu sau tiền xử lý}
+
+Trước khi so sánh các đặc trưng dáng đi, cần xác nhận chất lượng chuỗi đầu vào để bảo đảm các phân tích tiếp theo dựa trên những chu kỳ hợp lệ. Trên 165 bản ghi ban đầu, quy trình phát hiện được 32\,530 ứng viên chu kỳ, trong đó giữ lại 32\,103 chu kỳ và tổ chức thành 679 chuỗi liên tục. Có 427 ứng viên bị loại. Các lượt kiểm tra ghi nhận 307 trường hợp sai cấu trúc chân, 134 trường hợp có pha vung ngắn hơn 0.15 giây và 95 trường hợp ngoài giới hạn sinh lý. Các nguyên nhân này có thể cùng xuất hiện ở một ứng viên nên không cộng trực tiếp thành tổng số chu kỳ bị loại. Sau khi loại cặp bản ghi trùng nội dung JuCo26/JuPt01, tập phân tích chính còn 31\,819 chu kỳ trong 675 chuỗi.
+
+Ngưỡng tiếp xúc thích nghi phân bố như sau: ở chân trái, $T_{\mathrm{ON}}$ từ 31.74 đến 82.47\,N (trung vị 47.48\,N) và $T_{\mathrm{OFF}}$ từ 12.69 đến 32.99\,N (trung vị 18.99\,N); ở chân phải, các khoảng tương ứng là 30.90--86.15\,N (trung vị 47.99\,N) và 12.36--34.46\,N (trung vị 19.20\,N). Trong dữ liệu được giữ lại, thời gian chu kỳ nằm trong khoảng 0.7200--2.4898 giây, pha trụ ngắn nhất là 0.4700 giây và pha vung ngắn nhất là 0.1500 giây; không còn chu kỳ có pha vung ngắn hơn giới hạn này. Quy mô tập người tham gia theo nguồn được trình bày tại Bảng~\ref{tab:cohort}. Như vậy, dữ liệu phân tích đã qua kiểm soát chất lượng và không còn nhiễu do pha vung ngắn, tạo nền tảng tin cậy cho các phân tích tiếp theo.
+
+\section{Tính đều đặn và hồi quy hiệu chỉnh biến nhiễu}
+
+Trên cơ sở dữ liệu đã qua kiểm soát chất lượng ở Mục 4.1, phân tích tiếp theo kiểm tra liệu mức bất ổn cao hơn ở nhóm Parkinson có còn được ghi nhận sau khi hiệu chỉnh tuổi, giới tính và tốc độ đi hay không. Ở so sánh mô tả, trung bình CV toàn bộ là 6.1330\% ở nhóm Parkinson và 5.4931\% ở nhóm đối chứng. Cả bốn chỉ số đều đặn chính đều cao hơn ở nhóm Parkinson, nhưng các khoảng tin cậy 95\% của chênh lệch thô đều bao gồm 0. Hiệu chỉnh Holm được áp dụng thống nhất cho SD toàn bộ, CV toàn bộ, SD trong chuỗi và CV trong chuỗi.
+
+Hồi quy OLS với sai số chuẩn vững HC3 được xây dựng theo ba mức hiệu chỉnh: M1 kiểm soát nghiên cứu nguồn; M2 bổ sung tuổi và giới tính; M3 bổ sung tốc độ đi. Hệ số $\beta$ biểu thị chênh lệch Parkinson trừ đối chứng. Với cả CV toàn bộ và CV trong chuỗi, hệ số tăng rõ ở M3 và đạt ý nghĩa thống kê.
+
+\begin{table}[htbp]
+\centering
+\caption[Mức độ đều đặn và hồi quy hiệu chỉnh]{So sánh các chỉ số đều đặn và hệ số hồi quy OLS--HC3}
+\label{tab:regularity}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabularx}{\textwidth}{L{2.9cm}rrrrcrr}
+\toprule
+Chỉ số & Control & PD & Control--PD & KTC 95\% & $g$ & $p_W$ (Holm) & $p_{MW}$ (Holm) \\
+\midrule
+SD toàn bộ (s) & 0.0603 & 0.0689 & $-0.0086$ & $[-0.0176;\; 0.0005]$ & $-0.285$ & 0.2864 & 0.1331 \\
+CV toàn bộ (\%) & 5.4931 & 6.1330 & $-0.6399$ & $[-1.4567;\; 0.1862]$ & $-0.241$ & 0.2901 & 0.1331 \\
+SD trong chuỗi (s) & 0.0600 & 0.0679 & $-0.0079$ & $[-0.0177;\; 0.0012]$ & $-0.263$ & 0.2901 & 0.1331 \\
+CV trong chuỗi (\%) & 5.4583 & 6.0480 & $-0.5897$ & $[-1.3499;\; 0.2050]$ & $-0.221$ & 0.2901 & 0.1331 \\
+Thời gian chu kỳ trung bình (s) & 1.0962 & 1.1224 & $-0.0262$ & $[-0.0598;\; 0.0032]$ & -- & 0.1113 & -- \\
+\bottomrule
+\end{tabularx}
+
+\vspace{4pt}
+{\footnotesize\textit{Hồi quy các chỉ số CV theo nhóm Parkinson:}}\par\vspace{3pt}
+\footnotesize
+\setlength{\tabcolsep}{6pt}
+\begin{tabular}{llrrrrr}
+\toprule
+Chỉ số & Mô hình & $n$ & $\beta$ & $SE_{HC3}$ & $p$ & $R^2$ \\
+\midrule
+CV toàn bộ & M1 & 163 & 0.5781 & 0.3943 & 0.1446 & 0.1360 \\
+ & M2 & 163 & 0.5988 & 0.4000 & 0.1364 & 0.1537 \\
+ & M3 & 162 & 1.1460 & 0.4741 & 0.0168 & 0.1885 \\
+CV trong chuỗi & M1 & 163 & 0.5301 & 0.3981 & 0.1849 & 0.1283 \\
+ & M2 & 163 & 0.5581 & 0.4045 & 0.1696 & 0.1444 \\
+ & M3 & 162 & 1.1722 & 0.4771 & 0.0151 & 0.1885 \\
+\bottomrule
+\end{tabular}
+\source{Phần trên: $p$ Welch và Mann--Whitney đã hiệu chỉnh Holm trên bốn chỉ số đều đặn; KTC 95\% từ bootstrap 2\,000 lần. Phần dưới: M1 hiệu chỉnh nghiên cứu nguồn; M2 thêm tuổi, giới tính; M3 thêm tốc độ đi (\texttt{Speed\_01}).}
+\end{table}
+
+Khi so sánh thô, mức biến thiên ở nhóm Parkinson cao hơn nhưng khoảng tin cậy còn chứa 0. Sau khi kiểm soát nghiên cứu nguồn, tuổi, giới tính và tốc độ đi, chênh lệch CV tăng gần gấp đôi và có ý nghĩa thống kê. Kết quả gợi ý rằng mức kém đều đặn hơn ở nhóm Parkinson vẫn được ghi nhận sau khi xét đến tốc độ đi, phù hợp với lưu ý về vai trò của biến nhiễu này trong các nghiên cứu trước. Phân bố CV và các hệ số hồi quy được minh họa trong Hình~\ref{fig:cv_reg}.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{assets/figures/fig4_1_phan_bo_cv_va_hoi_quy.png}
+\caption[Phân bố CV và kết quả hồi quy OLS--HC3]{Phân bố CV toàn bộ ở cấp người (a) và chênh lệch Parkinson trừ đối chứng trước và sau khi hiệu chỉnh tốc độ đi trong hồi quy OLS--HC3 (b). Khi bổ sung tốc độ đi ở M3, chênh lệch CV toàn bộ và CV trong chuỗi tăng rõ và đạt ý nghĩa thống kê.}
+\label{fig:cv_reg}
+\end{figure}
+
+\section{Poincaré và động lực ngắn hạn}
+
+Sau khi ghi nhận mức biến thiên biên độ được duy trì sau hiệu chỉnh, bước tiếp theo là khảo sát cấu trúc tương quan ngắn hạn giữa các chu kỳ kế tiếp, làm cơ sở đánh giá các tham số OU. SD1 và SD2 được tính trên độ lệch thời gian chu kỳ theo thang giây. ACF1 và AR(1) được ước lượng từ các chuỗi có ít nhất 10 chu kỳ; AR(1) được báo cáo cả trước và sau hiệu chỉnh thiên lệch mẫu hữu hạn Kendall. Ở cấp người, ACF1 và AR(1) hiệu chỉnh thấp hơn ở nhóm Parkinson; khác biệt thô về ACF1 và AR(1) có ý nghĩa thống kê (Bảng~\ref{tab:dynamics}).
+
+\begin{table}[htbp]
+\centering
+\caption[Poincaré và động lực ngắn hạn]{Thống kê cấp người ở nhóm Control và Parkinson; hiệu được tính theo Control trừ Parkinson}
+\label{tab:dynamics}
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabularx}{\textwidth}{L{2.5cm}rrrcrr}
+\toprule
+Chỉ số & Control & Parkinson & Hiệu (Control--PD) & KTC 95\% & Hedges $g$ & $p$ \\
+\midrule
+SD1 (s) & 0.0486 & 0.0573 & $-0.0087$ & $[-0.0170;\; 0.0000]$ & $-0.305$ & 0.0524 \\
+SD2 (s) & 0.0664 & 0.0717 & $-0.0052$ & $[-0.0154;\; 0.0055]$ & $-0.157$ & 0.3232 \\
+ACF1 & 0.2968 & 0.2328 & 0.0640 & $[0.0022;\; 0.1235]$ & 0.329 & 0.0436 \\
+AR(1) thô & 0.2982 & 0.2231 & 0.0751 & $[0.0077;\; 0.1383]$ & 0.390 & 0.0179 \\
+AR(1) hiệu chỉnh Kendall & 0.3339 & 0.2644 & 0.0695 & $[0.0049;\; 0.1305]$ & 0.347 & 0.0339 \\
+\bottomrule
+\end{tabularx}
+\source{Mỗi nhóm gồm 71 người đối chứng và 92 người Parkinson; KTC 95\% từ bootstrap cấp người.}
+\end{table}
+
+Kết quả hồi quy OLS--HC3 cho AR(1) hiệu chỉnh cũng nhất quán qua ba mức kiểm soát. Hệ số Parkinson lần lượt là $-0.0665$ ở M1 ($p = 0.0449$), $-0.0683$ ở M2 ($p = 0.0409$) và $-0.0803$ ở M3 ($SE_{HC3} = 0.0375$, $p = 0.0341$). Khác biệt về độ bền ngắn hạn vì vậy vẫn được ghi nhận sau khi bổ sung tốc độ đi cùng nghiên cứu nguồn, tuổi và giới tính.
+
+\section{Mô hình AR(1)/OU trên thang vật lý và liên hệ với tính đều đặn}
+
+Để tách biệt vai trò của tốc độ kéo về ($\kappa$) và cường độ nhiễu ngẫu nhiên ($\sigma$), mục này khảo sát tương quan nội tại giữa hai tham số trên thang vật lý.
+
+\subsection{Các tham số OU}
+
+Trong 163 người, có 155 người (66 đối chứng, 89 Parkinson) thỏa điều kiện ánh xạ OU; tám người còn lại có $\widehat{\phi}_{\mathrm{corr}} \le 0$. Thời gian đặc trưng $\tau$ ngắn hơn ở nhóm Parkinson, còn khác biệt về $\kappa$ và $\sigma$ chưa có ý nghĩa thống kê. Sai số chuẩn $s_\varepsilon$ được so sánh trên toàn bộ 163 người (Bảng~\ref{tab:ou}).
+
+\begin{table}[htbp]
+\centering
+\caption[Các tham số AR(1) và OU]{Thống kê cấp người và chênh lệch Control trừ Parkinson}
+\label{tab:ou}
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabularx}{\textwidth}{lrrrrrcrr}
+\toprule
+Tham số & $n_C/n_P$ & Control & PD & Control--PD & KTC 95\% & $g$ & $p$ \\
+\midrule
+$\kappa$ & 66/89 & 1.2049 & 1.3520 & $-0.1470$ & $[-0.3682;\; 0.0953]$ & $-0.212$ & 0.2162 \\
+$\tau$ & 66/89 & 1.2787 & 0.9700 & 0.3087 & $[0.0918;\; 0.5335]$ & 0.476 & 0.0067 \\
+$\sigma$ & 66/89 & 0.0926 & 0.0974 & $-0.0048$ & $[-0.0228;\; 0.0150]$ & $-0.081$ & 0.6260 \\
+$s_\varepsilon$ & 71/92 & 0.0543 & 0.0607 & $-0.0064$ & $[-0.0152;\; 0.0030]$ & $-0.214$ & 0.1739 \\
+\bottomrule
+\end{tabularx}
+\source{KTC 95\% từ bootstrap cấp người; đơn vị của $\kappa$, $\tau$, $\sigma$ và $s_\varepsilon$ lần lượt là $\mathrm{stride}^{-1}$, $\mathrm{stride}$, $\mathrm{giây}/\sqrt{\mathrm{stride}}$ và giây.}
+\end{table}
+
+Kết quả về $\tau$ bền khi chỉ xét 141 người đồng thời đạt kiểm tra mô phỏng (64 đối chứng, 77 Parkinson): trung bình lần lượt là 1.2443 và 0.9772 stride, chênh lệch đối chứng trừ Parkinson là 0.2671 stride (KTC 95\% $[0.0483;\; 0.4723]$, $g = 0.429$, $p = 0.0145$). Trong tập này, khác biệt về $\kappa$ ($p = 0.2482$) và $\sigma$ ($p = 0.4208$) chưa có ý nghĩa thống kê.
+
+Khác biệt về các chỉ số ngắn hạn và phân bố $\tau$ được minh họa trong Hình~\ref{fig:short_ou}.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{assets/figures/fig4_2_dong_luc_ngan_han_va_ou.png}
+\caption[Động lực ngắn hạn và thời gian đặc trưng OU]{Chênh lệch đối chứng trừ Parkinson kèm khoảng tin cậy bootstrap 95\% của các chỉ số phụ thuộc ngắn hạn (a) và phân bố thời gian đặc trưng $\tau$ trong tập đủ điều kiện ánh xạ OU (b).}
+\label{fig:short_ou}
+\end{figure}
+
+\subsection{Liên hệ giữa tính đều đặn và tham số OU}
+
+Trong 155 người đủ điều kiện OU, SD toàn bộ và SD trong chuỗi tương quan mạnh với độ khuếch tán $\sigma$: $r = 0.8727$ (KTC 95\% $[0.8284;\; 0.9111]$, $p < 0.0001$) và $r = 0.8743$ (KTC 95\% $[0.8289;\; 0.9105]$, $p < 0.0001$), tương ứng. Mối liên hệ tương tự ở hai nhóm riêng biệt, với hệ số xấp xỉ 0.867 ở nhóm đối chứng và 0.884 ở nhóm Parkinson. SD và CV gần như không tương quan với $\kappa$ ($r$ từ 0.062 đến 0.077; $p$ từ 0.34 đến 0.44). Tương quan giữa $\kappa$ và $\sigma$ là $r = 0.4332$ (KTC 95\% $[0.2163;\; 0.6119]$). Kết quả này cho thấy tốc độ kéo về và biên độ khuếch tán trên thang vật lý là hai đặc trưng phân biệt được, dù có liên hệ với nhau. Mối liên hệ này được minh họa trong Hình~\ref{fig:kappa_sigma}.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{assets/figures/fig4_3_tach_biet_kappa_sigma.png}
+\caption[Liên hệ giữa biến thiên, tốc độ kéo về và khuếch tán]{Mối liên hệ mạnh giữa SD trong chuỗi và độ khuếch tán vật lý $\sigma$ (a) cùng mặt phẳng $\kappa$--$\sigma$ cho thấy tốc độ kéo về và biên độ khuếch tán tách biệt rõ trên thang vật lý (b).}
+\label{fig:kappa_sigma}
+\end{figure}
+
+\section{Kiểm tra tương thích quan sát--mô phỏng}
+
+Trước khi diễn giải các tham số động lực học, cần đánh giá mức độ mô hình tái tạo dữ liệu qua kiểm định mô phỏng ngược. AR(1) nằm trong khoảng tương thích ở cả 163 người; ACF1 đạt ở 161 người và SD1 ở 150 người. Đồng thời, cả ba chỉ số đạt ở 148/163 người (90.8\%; Bảng~\ref{tab:val_metrics}).
+
+\begin{table}[htbp]
+\centering
+\caption[Kết quả từng chỉ số trong kiểm tra mô phỏng]{Số người có chỉ số nằm trong khoảng trung tâm 95\% của mô phỏng}
+\label{tab:val_metrics}
+\small
+\begin{tabularx}{\textwidth}{Xrrrr}
+\toprule
+Chỉ số & Control đạt & Parkinson đạt & Tổng đạt & Không đạt \\
+\midrule
+AR(1) & 71/71 & 92/92 & 163/163 & 0 \\
+ACF1 & 70/71 & 91/92 & 161/163 & 2 \\
+SD1 & 69/71 & 81/92 & 150/163 & 13 \\
+Cả ba đồng thời & 68/71 & 80/92 & 148/163 (90.8\%) & 15 \\
+\bottomrule
+\end{tabularx}
+\source{Tập phân tích gồm 71 người đối chứng và 92 người Parkinson.}
+\end{table}
+
+Trung bình của hiệu giữa trung vị mô phỏng và giá trị quan sát rất gần 0: $+0.0072$ đối với AR(1) và $-0.0016$ đối với SD1. Điều này phù hợp với việc mô phỏng dùng tham số AR(1) đã hiệu chỉnh Kendall không tạo ra thiên lệch hệ thống đáng kể ở hai chỉ số này. Đối chiếu giữa giá trị quan sát và mô phỏng ở cả ba chỉ số được trình bày trong Hình~\ref{fig:obs_sim}.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{assets/figures/fig4_4_quan_sat_mo_phong.png}
+\caption[Đối chiếu quan sát và mô phỏng]{Đối chiếu giá trị quan sát và trung vị mô phỏng của AR(1), ACF1 và SD1 ở 163 người tham gia. Các điểm phân bố cân đối quanh đường đồng nhất, cho thấy mô phỏng bằng tham số hiệu chỉnh Kendall không gây thiên lệch hệ thống.}
+\label{fig:obs_sim}
+\end{figure}
+
+Bảng~\ref{tab:ou_val_cross} đối chiếu khả năng ánh xạ OU với kết quả kiểm tra mô phỏng. Trong 155 người đủ điều kiện OU, 141 người đồng thời đạt cả ba kiểm tra; trong tám người không đủ điều kiện OU, bảy người vẫn đạt kiểm tra mô phỏng.
+
+\begin{table}[htbp]
+\centering
+\caption[Đối chiếu điều kiện OU và kiểm tra mô phỏng]{Bảng chéo giữa điều kiện ánh xạ OU và kết quả kiểm tra mô phỏng}
+\label{tab:ou_val_cross}
+\small
+\begin{tabularx}{\textwidth}{Xrrr}
+\toprule
+Điều kiện ánh xạ OU & Đạt mô phỏng & Không đạt & Tổng \\
+\midrule
+Đủ điều kiện & 141 & 14 & 155 \\
+Không đủ điều kiện & 7 & 1 & 8 \\
+\midrule
+Tổng & 148 & 15 & 163 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Liên hệ với mức độ nặng lâm sàng trong nhóm Parkinson}
+
+Cuối cùng, phân tích kiểm tra liệu các đặc trưng động lực học và bất ổn bước chân có liên hệ với mức độ nặng lâm sàng (Hoehn--Yahr, UPDRS) trong nhóm Parkinson hay không. Trong nhóm Parkinson, giai đoạn Hoehn--Yahr tương quan thuận với CV toàn bộ ($\rho = 0.3064$, $p = 0.0030$), CV trong chuỗi ($\rho = 0.2751$, $p = 0.0079$) và $\sigma$ OU ($\rho = 0.2370$, $p = 0.0253$). Tương quan giữa $\kappa$ và điểm UPDRS nhỏ hơn ($\rho = 0.2200$, $p = 0.0406$); KTC 95\% của hệ số này còn chứa 0, nên cần diễn giải thận trọng. Các cặp đã khảo sát với tốc độ đi (\texttt{Speed\_01}), TUAG, tuổi và UPDRSM không có tương quan đơn biến đáng kể ($p > 0.09$).
+
+\begin{table}[htbp]
+\centering
+\caption[Liên hệ với mức độ nặng lâm sàng]{Tương quan Spearman giữa các chỉ số dáng đi và biến lâm sàng trong nhóm Parkinson}
+\label{tab:clinical}
+\small
+\begin{tabularx}{\textwidth}{Xlrrr}
+\toprule
+Chỉ số & Biến lâm sàng & $n$ & Spearman $\rho$ ($p$) & KTC 95\% \\
+\midrule
+CV toàn bộ & Hoehn--Yahr & 92 & 0.3064 (0.0030) & $[0.1265;\; 0.4744]$ \\
+CV trong chuỗi & Hoehn--Yahr & 92 & 0.2751 (0.0079) & $[0.0641;\; 0.4399]$ \\
+$\sigma$ OU & Hoehn--Yahr & 89 & 0.2370 (0.0253) & $[0.0365;\; 0.4281]$ \\
+$\kappa$ & UPDRS & 87 & 0.2200 (0.0406) & $[-0.0184;\; 0.4150]$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Về ý nghĩa sinh học, kết quả cho thấy giai đoạn Hoehn--Yahr cao hơn đi kèm với mức biến thiên stride lớn hơn và biên độ khuếch tán vật lý cao hơn. Phân bố CV và $\sigma$ theo giai đoạn Hoehn--Yahr được minh họa trong Hình~\ref{fig:clinical}.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{assets/figures/fig4_5_lien_he_lam_sang_pd.png}
+\caption[Liên hệ lâm sàng theo giai đoạn Hoehn--Yahr]{Phân bố CV toàn bộ (a) và độ khuếch tán vật lý $\sigma$ (b) theo giai đoạn Hoehn--Yahr trong nhóm Parkinson. Đường nối biểu thị trung bình từng giai đoạn.}
+\label{fig:clinical}
+\end{figure}
+
+\section{DFA và kiểm tra độ nhạy}
+
+Các phân tích độ nhạy trên cỡ mẫu $n = 165$ và tập đạt chuẩn kiểm định $n = 141$ được tổng hợp nhằm xác nhận độ bền của kết luận. DFA với lưới scale giãn cách logarit khả dụng ở 155/163 người (69 đối chứng, 86 Parkinson). Trung bình $\alpha$ là 0.8037 ở nhóm đối chứng và 0.7825 ở nhóm Parkinson; hiệu đối chứng trừ Parkinson là 0.0212 (KTC 95\% $[-0.0443;\; 0.0866]$, $p = 0.5423$). Không có bằng chứng về sự tách biệt rõ giữa hai nhóm; DFA được giữ ở vai trò phân tích thăm dò.
+
+\begin{table}[htbp]
+\centering
+\caption[So sánh số mũ DFA giữa hai nhóm]{Ước lượng DFA $\alpha$ theo nhóm và chênh lệch Control trừ Parkinson}
+\label{tab:dfa}
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabularx}{\textwidth}{Xrrrrc}
+\toprule
+Chỉ số & Control ($n = 69$) & PD ($n = 86$) & Hiệu (Control--PD) & KTC 95\% & $p$ \\
+\midrule
+DFA $\alpha$ & 0.8037 & 0.7825 & 0.0212 & $[-0.0443;\; 0.0866]$ & 0.5423 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Kiểm tra độ nhạy đối chiếu tập phân tích chính 163 người với tập đầy đủ 165 người có giữ cặp bản ghi trùng JuCo26/JuPt01, đồng thời khảo sát riêng 141 người đạt kiểm tra mô phỏng. Các hướng hiệu ứng và kết luận chính về AR(1), $\tau$ và hồi quy hiệu chỉnh tốc độ đi đều được giữ nguyên trong các tập này.
+
+\section{Giới hạn nghiên cứu}\label{sec:limitations}
+
+Nghiên cứu chưa có thông tin về trạng thái dùng thuốc tại thời điểm đo, đặc biệt là trạng thái ON/OFF levodopa. Thiết kế cắt ngang và quan sát không cho phép suy luận quan hệ nhân quả hoặc xác định diễn tiến theo thời gian. Tín hiệu cảm biến lót giày chưa được đối chiếu với hệ thống ghi hình quang học (motion capture), nên thời điểm tiếp xúc ước lượng chưa được xác nhận bằng phương pháp chuẩn độc lập. Cuối cùng, nghiên cứu chưa có thực nghiệm gây nhiễu chủ động để đo trực tiếp thời gian hồi phục lâm sàng; vì vậy $\tau$ chỉ là tham số đặc trưng của mô hình trên chuỗi stride, không thể đồng nhất với thời gian hồi phục của người bệnh.

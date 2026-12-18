@@ -1,0 +1,23 @@
+{
+  "counts": {
+    "candidates": 32530,
+    "retained": 32103,
+    "rejected": 427,
+    "reject_opp_on_count_not_one": 307,
+    "reject_stride_out_of_physiological_bounds": 95,
+    "sequences": 679,
+    "reject_swing_too_short": 134
+  },
+  "duplicate_clusters": [
+    {
+      "sha256": "888d6082218d1e6283e2dcf4e19075306b121aaa0be4959e57e281479f974ebd",
+      "members": "raw/JuCo26_01.txt|raw/JuPt01_01.txt",
+      "subject_ids": "JuCo26|JuPt01",
+      "groups": "Control|PD",
+      "cross_group": true
+    }
+  ],
+  "n_subjects_total": 165,
+  "n_subjects_clean": 163,
+  "n_ou_and_val_pass": 141
+}

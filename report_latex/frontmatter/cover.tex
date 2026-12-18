@@ -1,0 +1,29 @@
+\begin{titlepage}
+\thispagestyle{empty}
+\setstretch{1}
+\begin{tikzpicture}[remember picture,overlay]
+  \draw[line width=1pt] ([xshift=20mm,yshift=-20mm]current page.north west)
+    rectangle ([xshift=-15mm,yshift=15mm]current page.south east);
+  \draw[line width=3pt] ([xshift=21.5mm,yshift=-21.5mm]current page.north west)
+    rectangle ([xshift=-16.5mm,yshift=16.5mm]current page.south east);
+  \node[align=center,anchor=north,text width=16cm,font=\fontsize{14}{17}\selectfont]
+    at ([yshift=-29mm]current page.north) {ĐẠI HỌC QUỐC GIA HÀ NỘI\\
+    TRƯỜNG ĐẠI HỌC KHOA HỌC TỰ NHIÊN\\[4mm]
+    \textbf{KHOA TOÁN -- CƠ -- TIN HỌC}\\[2mm]\rule{7cm}{.6pt}};
+  \node[anchor=north,inner sep=0pt] at ([yshift=-55mm]current page.north)
+    {\includegraphics[width=7cm]{assets/logo_hus.png}};
+  \node[align=center,anchor=north,text width=16.5cm,font=\bfseries\fontsize{18}{23}\selectfont]
+    at ([yshift=-160mm]current page.north)
+    {TÍNH ĐỀU ĐẶN VÀ ĐỘNG LỰC HỌC\\CỦA DÁNG ĐI Ở NGƯỜI MẮC\\PARKINSON};
+  \node[align=center,anchor=north,font=\bfseries\fontsize{15}{21}\selectfont]
+    at ([yshift=-196mm]current page.north)
+    {\StudentOne\ -- \StudentOneID\\\StudentTwo\ -- \StudentTwoID};
+  \node[align=center,anchor=north,font=\fontsize{13.5}{17}\selectfont]
+    at ([yshift=-223mm]current page.north)
+    {Học phần: \Course\\Ngành: Khoa học dữ liệu};
+  \node[align=center,anchor=north,font=\bfseries\fontsize{14}{19}\selectfont]
+    at ([yshift=-254mm]current page.north)
+    {Giảng viên: \Lecturer\\[2mm]Hà Nội -- \ReportYear};
+\end{tikzpicture}
+\null
+\end{titlepage}

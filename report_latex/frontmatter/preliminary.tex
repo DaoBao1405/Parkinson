@@ -1,0 +1,47 @@
+\chapter*{\makebox[\textwidth][c]{Lời cam đoan}}
+Chúng em xin cam đoan báo cáo ``Tính đều đặn và động lực học của dáng đi ở người mắc Parkinson'' là kết quả làm việc của nhóm trong học phần Mô hình toán sinh thái. Dữ liệu được sử dụng trong báo cáo là cơ sở dữ liệu công khai \textit{Gait in Parkinson's Disease} trên PhysioNet. Các kết quả được trình bày trung thực, bao gồm cả những trường hợp không đạt yêu cầu kiểm tra mô hình; nhóm không điều chỉnh kết quả nhằm tạo ra khác biệt có ý nghĩa thống kê. Mọi nội dung tham khảo đều được trích dẫn trong phần Tài liệu tham khảo.
+
+Chúng em xin chịu hoàn toàn trách nhiệm về lời cam đoan này.
+
+\vspace{1cm}
+\begin{flushright}\textbf{Nhóm thực hiện}\\Đào Ngọc Bảo\\Đồng Quốc Đại\end{flushright}
+\clearpage
+
+\chapter*{\makebox[\textwidth][c]{Lời cảm ơn}}
+Trước hết, chúng em xin chân thành cảm ơn giảng viên Nguyễn Trọng Hiếu đã giảng dạy học phần Mô hình toán sinh thái. Những kiến thức về cân bằng, ổn định và nhiễu trong học phần là nền tảng để chúng em thực hiện báo cáo này. Chúng em cũng xin cảm ơn các thầy cô Khoa Toán -- Cơ -- Tin học, Trường Đại học Khoa học Tự nhiên, Đại học Quốc gia Hà Nội đã tạo điều kiện cho chúng em học tập.
+
+Chúng em xin cảm ơn Jeffrey M. Hausdorff và các tác giả đã chia sẻ công khai cơ sở dữ liệu \textit{Gait in Parkinson's Disease} trên PhysioNet, giúp chúng em có dữ liệu để thực hiện nghiên cứu.
+
+Do thời gian và kinh nghiệm còn hạn chế, báo cáo khó tránh khỏi thiếu sót. Chúng em rất mong nhận được ý kiến góp ý của thầy cô để hoàn thiện hơn.
+\clearpage
+
+\chapter*{\makebox[\textwidth][c]{Tóm tắt nội dung}}
+Báo cáo khảo sát tính đều đặn và động lực học ngắn hạn của dáng đi ở người mắc bệnh Parkinson thông qua chu kỳ bước (stride interval), tức khoảng thời gian giữa hai lần chạm đất liên tiếp của cùng một chân. Dữ liệu là các bản ghi lực bàn chân công khai trên PhysioNet. Sau khi loại một cặp bản ghi trùng nội dung nhưng khác nhãn, tập phân tích gồm 163 người (71 đối chứng, 92 Parkinson) với 31\,819 chu kỳ bước.
+
+Trước hết, báo cáo so sánh độ ổn định của dáng đi giữa hai nhóm bằng hệ số biến thiên (CV), có hiệu chỉnh theo tuổi, giới tính, tốc độ đi và nguồn dữ liệu. Tiếp theo, mô hình tự hồi quy AR(1) và mô hình Ornstein--Uhlenbeck (OU) được dùng để xem các bước liên tiếp phụ thuộc vào nhau đến đâu, từ đó tách tốc độ tự điều chỉnh về mức cân bằng khỏi cường độ nhiễu ngẫu nhiên. Cuối cùng, báo cáo kiểm tra bằng mô phỏng xem mô hình có tái tạo được dữ liệu hay không, và xét mối liên hệ giữa các chỉ số với giai đoạn bệnh theo thang Hoehn--Yahr trong nhóm Parkinson.
+
+Kết quả cho thấy nhóm Parkinson đi kém đều hơn: sau hiệu chỉnh, CV cao hơn 1.15 điểm phần trăm ($p = 0.0168$). Các bước liên tiếp ở nhóm này cũng ít phụ thuộc vào nhau hơn, với hệ số AR(1) là 0.264 so với 0.334 ($p = 0.0339$), và thời gian duy trì sai lệch $\tau$ ngắn hơn, 0.97 so với 1.28 chu kỳ ($p = 0.0067$). Trong nhóm Parkinson, giai đoạn Hoehn--Yahr càng cao thì CV và biên độ nhiễu $\sigma$ càng lớn. Mô hình tái tạo được dữ liệu ở 148/163 người (90.8\%).
+\clearpage
+
+\chapter*{Danh sách từ viết tắt}
+\begin{longtable}{L{2.2cm}L{11.8cm}}
+\toprule\textbf{Ký hiệu}&\textbf{Ý nghĩa}\\\midrule
+PD&Parkinson's disease -- bệnh Parkinson\\
+Control&Nhóm đối chứng\\
+VGRF&Vertical ground reaction force -- phản lực mặt đất theo phương thẳng đứng\\
+SI&Stride interval -- thời gian một chu kỳ đi của cùng chân\\
+SD&Standard deviation -- độ lệch chuẩn\\
+CV&Coefficient of variation -- hệ số biến thiên\\
+ACF&Autocorrelation function -- hàm tự tương quan\\
+AR&Autoregressive model -- mô hình tự hồi quy\\
+OU&Ornstein--Uhlenbeck\\
+DFA&Detrended fluctuation analysis -- phân tích dao động khử xu hướng\\
+CI / KTC&Confidence interval -- khoảng tin cậy\\
+OLS&Ordinary least squares -- bình phương tối thiểu thông thường\\
+HC3&Heteroskedasticity-consistent standard error -- sai số chuẩn vững\\
+SE&Standard error -- sai số chuẩn\\
+UPDRS&Unified Parkinson's Disease Rating Scale -- thang điểm đánh giá bệnh Parkinson thống nhất\\
+UPDRSM&UPDRS Motor -- phần vận động của thang UPDRS\\
+TUAG&Timed Up and Go -- bài kiểm tra đứng dậy và đi bộ tính giờ\\
+\bottomrule
+\end{longtable}

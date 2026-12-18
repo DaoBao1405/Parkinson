@@ -1,0 +1,158 @@
+\chapter{Dữ liệu và phương pháp nghiên cứu}
+
+Áp dụng khung toán học ở Chương 2 lên cơ sở dữ liệu PhysioNet, chương này trình bày quy trình tiền xử lý và thiết kế thống kê cụ thể. Trình tự triển khai đi từ xử lý tín hiệu và xây dựng chuỗi stride đến ước lượng chỉ số, mô hình hóa động lực và đánh giá mô hình.
+
+\section{Nguồn dữ liệu và tập phân tích}
+
+\subsection{Nguồn dữ liệu và tiêu chí lựa chọn}
+
+Nghiên cứu này sử dụng cơ sở dữ liệu \textit{Gait in Parkinson's Disease} trên PhysioNet, gồm 165 bản ghi lượt đi thông thường có tín hiệu lực bàn chân \cite{physionet2008}. Sau khi loại cặp bản ghi trùng nội dung nhưng khác nhãn (JuCo26 và JuPt01), tập phân tích chính còn 163 người, gồm 71 người đối chứng và 92 người mắc Parkinson. Tập đủ 165 người được giữ lại để kiểm tra độ nhạy.
+
+Các biến nhân trắc và lâm sàng được khai thác từ tệp \texttt{demographics.txt} đi kèm bộ dữ liệu gốc, gồm tuổi (Age), giới tính (Gender), chiều cao, cân nặng, tốc độ đi lượt thường (\texttt{Speed\_01}), giai đoạn Hoehn--Yahr, điểm UPDRS, UPDRSM và TUAG. Các biến này được dùng theo mức độ sẵn có của từng người; tốc độ đi được đưa vào mô hình hiệu chỉnh theo kế hoạch phân tích.
+
+\subsection{Quy mô và đơn vị quan sát}
+
+Tập phân tích chính gồm 31\,819 chu kỳ dáng đi, chia thành 675 chuỗi liên tục. Bảng~\ref{tab:cohort} trình bày số người, chu kỳ và chuỗi theo ba nghiên cứu nguồn Ga, Ju và Si; hàng cuối riêng cho biết quy mô bộ đủ 165 người dùng trong kiểm tra độ nhạy.
+
+\begin{table}[htbp]
+\centering
+\caption[Quy mô tập người tham gia]{Số người, chu kỳ và chuỗi theo nghiên cứu nguồn trong tập phân tích chính và trong bộ dữ liệu đầy đủ}
+\label{tab:cohort}
+\small
+\begin{tabularx}{\textwidth}{lrrrrr}
+\toprule
+Nguồn dữ liệu & Số người & Đối chứng & Parkinson & Chu kỳ dáng đi & Chuỗi liên tục \\
+\midrule
+Ga & 47 & 18 & 29 & 9\,803 & 257 \\
+Ju & 52 & 24 & 28 & 8\,417 & 203 \\
+Si & 64 & 29 & 35 & 13\,599 & 215 \\
+\midrule
+Tập phân tích chính & 163 & 71 & 92 & 31\,819 & 675 \\
+Tập đầy đủ & 165 & 72 & 93 & 32\,103 & 679 \\
+\bottomrule
+\end{tabularx}
+\source{Tổng hợp từ dữ liệu xử lý và thông tin nhân trắc--lâm sàng của bộ dữ liệu gốc \cite{projectdata2026}.}
+\end{table}
+
+Mỗi người tham gia là một đơn vị quan sát thống kê. Các chỉ số được tính riêng cho chân trái và chân phải, sau đó lấy trung bình song phương để tạo một giá trị cấp người. Số chu kỳ phản ánh lượng thông tin quan sát, không thay thế cỡ mẫu độc lập khi so sánh nhóm.
+
+\section{Quy trình nghiên cứu}
+
+Hình~\ref{fig:pipeline} tóm tắt quy trình xử lý và phân tích thống nhất.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  node distance=7mm and 8mm,
+  box/.style={rectangle, rounded corners=3pt, draw=black!75, line width=0.6pt,
+              align=center, font=\small, text width=3.9cm, minimum height=1.35cm, inner sep=4pt},
+  arr/.style={-{Stealth[length=2.2mm]}, line width=0.65pt}
+]
+  \node[box] (n1) {Tín hiệu lực VGRF\\và dữ liệu lâm sàng};
+  \node[box, right=of n1] (n2) {Ngưỡng kép thích nghi\\và lọc chống rung};
+  \node[box, right=of n2] (n3) {Chặn sinh lý\\và chuỗi liên tục};
+  \node[box, below=of n3] (n4) {Chỉ số đều đặn, Poincaré,\\ACF và AR(1) hiệu chỉnh};
+  \node[box, left=of n4] (n5) {Ánh xạ OU thang vật lý\\và kiểm tra mô phỏng};
+  \node[box, left=of n5] (n6) {So sánh nhóm, hồi quy hiệu chỉnh\\và liên hệ lâm sàng};
+  \draw[arr] (n1) -- (n2);
+  \draw[arr] (n2) -- (n3);
+  \draw[arr] (n3) -- (n4);
+  \draw[arr] (n4) -- (n5);
+  \draw[arr] (n5) -- (n6);
+\end{tikzpicture}
+\caption{Sơ đồ quy trình nghiên cứu}
+\label{fig:pipeline}
+\end{figure}
+
+\section{Tiền xử lý tín hiệu và xây dựng chuỗi}
+
+\subsection{Xác định thời điểm tiếp xúc}
+
+Tín hiệu lực phản lực mặt đất theo phương thẳng đứng (VGRF) được xử lý riêng cho từng bàn chân. Gọi $F_{95}$ là phân vị 95\% của lực VGRF tại bàn chân đang xét. Ngưỡng kép thích nghi được xác định không dùng nhãn nhóm hay mức độ bệnh:
+\begin{equation}
+  T_{\mathrm{ON}} = \max(15\,\mathrm{N}, 0.05 F_{95}), \qquad
+  T_{\mathrm{OFF}} = \max(10\,\mathrm{N}, 0.02 F_{95}), \qquad
+  T_{\mathrm{ON}} > T_{\mathrm{OFF}}.
+\end{equation}
+
+Trạng thái chuyển từ OFF sang ON khi lực đạt $T_{\mathrm{ON}}$; chuyển từ ON sang OFF khi lực giảm dưới $T_{\mathrm{OFF}}$. Trong khoảng giữa hai ngưỡng, trạng thái trước được giữ nguyên. Trạng thái ON là trạng thái tiếp xúc, còn OFF là trạng thái không tiếp xúc. Bộ lọc thời lượng tối thiểu 0.08 giây loại các pha bật hoặc tắt quá ngắn do nhiễu tín hiệu.
+
+\subsection{Điều kiện cấu trúc và giới hạn sinh lý}
+
+Một chu kỳ hợp lệ phải có trình tự sự kiện cấu trúc phù hợp: một lần OFF của chân đang xét và một lần ON của chân đối diện. Với hai lần bắt đầu tiếp xúc liên tiếp của cùng chân tại $t_k$ và $t_{k+1}$, thời gian chu kỳ là
+\begin{equation}
+  x_k = t_{k+1} - t_k, \qquad x_k > 0.
+\end{equation}
+
+Khoảng ON--OFF của một chân xác định thời gian pha trụ; khoảng OFF đến lần ON kế tiếp của cùng chân xác định thời gian pha vung. Chỉ giữ chu kỳ có thời gian trong đoạn $[0.40, 2.50]$ giây, thời gian pha trụ không dưới 0.15 giây và thời gian pha vung không dưới 0.15 giây. Chu kỳ không đạt điều kiện cấu trúc hoặc giới hạn sinh lý bị loại và tạo ranh giới mới. Các chu kỳ chỉ được nối trong cùng bản ghi và cùng chân; không ghép cặp qua khoảng gián đoạn hoặc giữa hai chân. Sự kiện tiếp xúc là ước lượng từ lực, không phải nhãn sinh lý được xác nhận độc lập.
+
+\section{Các chỉ số và mô hình}
+
+\subsection{Chỉ số tính đều đặn và động lực ngắn hạn}
+
+Tính đều đặn được mô tả bằng độ lệch chuẩn (SD) và hệ số biến thiên (CV), tính trên toàn bộ chu kỳ và trong từng chuỗi liên tục. Các chỉ số động lực được tính riêng trên chân trái (L) và chân phải (R), sau đó lấy trung bình song phương theo từng người. Poincaré được lập từ các cặp độ lệch chu kỳ kề nhau trong cùng chuỗi; SD1 và SD2 tính trên thời gian vật lý. Poincaré, ACF1 và AR(1) chỉ dùng các chuỗi có ít nhất 10 chu kỳ; ACF1 và AR(1) được ước lượng trên độ lệch so với trung bình chuỗi,
+\[
+  y_{ijk} = x_{ijk} - \bar{x}_{ij}, \qquad [y_{ijk}] = \mathrm{s},
+\]
+Hệ số AR(1) được hiệu chỉnh thiên lệch mẫu hữu hạn theo Kendall. Khi đủ điều kiện, ánh xạ OU được thực hiện trên cùng thang vật lý. Bảng~\ref{tab:metrics} tổng hợp các chỉ số và đơn vị đo.
+
+\begin{table}[htbp]
+\centering
+\caption[Chỉ số phân tích và đơn vị]{Các chỉ số dùng trong phân tích và đơn vị đo}
+\label{tab:metrics}
+\small
+\begin{tabularx}{\textwidth}{L{3.2cm}XL{3.0cm}}
+\toprule
+Chỉ số & Mô tả & Đơn vị \\
+\midrule
+SD toàn bộ & Độ lệch chuẩn của mọi chu kỳ ở mỗi người & giây \\
+CV toàn bộ & SD toàn bộ chia trung bình chu kỳ & \% \\
+SD trong chuỗi & Độ lệch chuẩn gộp quanh trung bình từng chuỗi & giây \\
+CV trong chuỗi & SD trong chuỗi chia trung bình chu kỳ & \% \\
+SD1, SD2 & Độ tỏa vuông góc và song song của đồ thị Poincaré & giây \\
+ACF1 & Tự tương quan bậc một của độ lệch trong chuỗi & Không đơn vị \\
+AR(1) $\widehat{\phi}_{\mathrm{corr}}$ & Hệ số tự hồi quy đã hiệu chỉnh & Không đơn vị \\
+DFA $\alpha$ & Số mũ dao động khử xu hướng & Không đơn vị \\
+$\kappa$ & Tốc độ kéo về của OU & $\mathrm{stride}^{-1}$ \\
+$\tau$ & Thời gian đặc trưng của OU & $\mathrm{stride}$ \\
+$s_\varepsilon$ & Độ lệch chuẩn nhiễu của AR(1) & giây \\
+$\sigma$ & Hệ số khuếch tán của OU & $\mathrm{giây}/\sqrt{\mathrm{stride}}$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Mô hình Ornstein--Uhlenbeck}
+
+Với độ lệch thời gian chu kỳ $X_s$ tính bằng giây và thời gian $s$ đo theo số chu kỳ, mô hình Ornstein--Uhlenbeck (OU) được viết
+\begin{equation}
+  \mathrm{d}X_s = -\kappa X_s\,\mathrm{d}s + \sigma\,\mathrm{d}W_s, \qquad \kappa > 0.
+\end{equation}
+Với mỗi chân đủ điều kiện, đặt $\widehat{\phi}_{\mathrm{corr}} = e^{-\kappa}$ và suy ra
+\[
+  \kappa = -\ln(\widehat{\phi}_{\mathrm{corr}}), \qquad
+  \tau = \kappa^{-1}, \qquad
+  \sigma = s_\varepsilon \sqrt{\frac{2\kappa}{1 - \widehat{\phi}_{\mathrm{corr}}^2}}.
+\]
+Chỉ số OU được tính riêng cho hai chân khi $0 < \widehat{\phi}_{\mathrm{corr}} < 1$, rồi lấy trung bình song phương ở cấp người. Giữ thang vật lý giúp $\sigma$ biểu thị biên độ khuếch tán của độ lệch thời gian, thay vì chuẩn hóa độ lệch theo độ phân tán riêng của chuỗi. Các tham số này mô tả động lực chuỗi, không đo trực tiếp hồi phục lâm sàng.
+
+\section{Mô phỏng và kiểm tra mô hình}
+
+Với mỗi chân đủ điều kiện, thực hiện 300 lần mô phỏng AR(1) bằng hệ số đã hiệu chỉnh $\widehat{\phi}_{\mathrm{corr}}$ và độ lệch chuẩn nhiễu $s_\varepsilon$. Trạng thái đầu được rút từ phân phối dừng có trung bình không và phương sai $s_\varepsilon^2 / (1 - \widehat{\phi}_{\mathrm{corr}}^2)$. Sau mô phỏng, phép trừ trung bình mẫu được áp dụng đúng một lần cho mỗi chuỗi để tương ứng với cách xử lý dữ liệu quan sát.
+
+Ở từng chân, so sánh ba đại lượng quan sát AR(1), ACF1 và SD1 với khoảng trung tâm 95\% của các giá trị mô phỏng, từ phân vị $[q_{0.025}, q_{0.975}]$. Một người chỉ đạt kiểm tra khi mọi chân đủ điều kiện đều nằm trong khoảng tương thích ở cả ba đại lượng. Kết quả đánh giá mức độ mô hình tái hiện một số đặc trưng đã chọn, không phải kiểm định dự báo ngoài mẫu.
+
+\section{Thống kê và kiểm tra độ nhạy}
+
+\subsection{So sánh nhóm và hồi quy hiệu chỉnh}
+
+Các so sánh nhóm được thực hiện ở cấp người. Chênh lệch trung bình được ước lượng bằng kiểm định Welch, so sánh thứ hạng bằng kiểm định Mann--Whitney, đồng thời trình bày cỡ ảnh hưởng Hedges $g$ và Cliff $\delta$. Khoảng tin cậy 95\% cho chênh lệch được tính bằng 2\,000 lần lấy mẫu lặp bootstrap ở cấp người, riêng trong từng nhóm. Hiệu chỉnh Holm được áp dụng thống nhất cho bốn chỉ số tính đều đặn chính: SD toàn bộ, CV toàn bộ, SD trong chuỗi và CV trong chuỗi.
+
+Để điều chỉnh các yếu tố có thể gây nhiễu, ước lượng ba mô hình hồi quy tuyến tính OLS với sai số chuẩn vững HC3. Mô hình M1 hiệu chỉnh nghiên cứu nguồn; M2 bổ sung tuổi và giới tính; M3 bổ sung tốc độ đi lượt thường (\texttt{Speed\_01}). Hệ số nhóm biểu thị chênh lệch Parkinson trừ đối chứng sau hiệu chỉnh.
+
+\subsection{Tương quan và liên hệ lâm sàng}
+
+Trong nhóm Parkinson, liên hệ giữa các chỉ số dáng đi với giai đoạn Hoehn--Yahr, điểm UPDRS, UPDRSM và TUAG được khảo sát bằng tương quan Spearman và Pearson. Các phân tích tương quan cũng được thực hiện giữa chỉ số tính đều đặn với tham số OU trên toàn bộ tập có dữ liệu phù hợp và riêng trong từng nhóm. Mỗi hệ số tương quan được trình bày cùng giá trị $p$ và khoảng tin cậy bootstrap 95\%; đơn vị lấy mẫu lại là người tham gia, không phải chu kỳ.
+
+\subsection{Kiểm tra độ nhạy}
+
+Độ nhạy được đánh giá bằng cách đối chiếu kết quả trên tập phân tích chính ($n = 163$) với kết quả trên bộ đủ 165 người, trong đó giữ lại cặp JuCo26 và JuPt01 trùng nội dung khác nhãn. Riêng các tham số OU được kiểm tra thêm trên tập 141 người vừa đủ điều kiện ánh xạ vừa đạt kiểm tra mô phỏng. Các tập này được phân biệt rõ khi báo cáo; kết quả vẫn là bằng chứng quan sát trên bộ dữ liệu hiện có, không xác lập quan hệ nhân quả.
