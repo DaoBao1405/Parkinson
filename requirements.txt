@@ -1,11 +1,6 @@
-# Core gait analysis (gait_analysis.py, v4_pipeline/) uses the Python standard library only.
-# Recommended Python: 3.11+
+# Core gait preprocessing, modeling, and statistical inference (gait_pipeline/)
+# use the Python standard library only (Python 3.11+ recommended).
 
-# Visualization modules (visualize_results.py, v3_*_visualization.py)
+# Figure generation (gait_pipeline/visualize.py)
 matplotlib>=3.7
-
-# Optional: Stationarity ADF branch (analysis_outputs/stationarity_adf_pilot/adf_run/run_adf.py)
 numpy>=1.26
-scipy>=1.11
-pandas>=2.1
-statsmodels>=0.14

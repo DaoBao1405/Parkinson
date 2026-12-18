@@ -4,7 +4,7 @@
 
 Đề tài được lựa chọn dựa trên ba lý do chính.
 
-Thứ nhất, vấn đề có ý nghĩa thực tiễn. Dáng đi ở người mắc Parkinson không chỉ có thể chậm hơn mà còn biểu hiện độ biến thiên rõ giữa các bước. Các chỉ số trung bình thông thường chưa mô tả đầy đủ sự dao động này và có thể chịu ảnh hưởng của tốc độ đi.
+Thứ nhất, vấn đề có ý nghĩa thực tiễn rõ rệt. Ở người mắc Parkinson, rối loạn dáng đi không chỉ thể hiện ở việc đi chậm lại mà còn ở sự thiếu đều đặn giữa từng bước chân -- biểu hiện trực tiếp của mất ổn định tư thế và là yếu tố gắn liền với nguy cơ té ngã ở người bệnh. Trên thực tế, hai người có cùng thời gian bước trung bình vẫn có thể khác biệt lớn về mức độ ổn định, nên các phép đo trung bình hay quan sát lâm sàng đơn thuần dễ bỏ sót dấu hiệu này. Việc định lượng độ biến thiên dáng đi từ cảm biến lực bàn chân (sau khi kiểm soát ảnh hưởng của tốc độ đi) giúp phản ánh khách quan hơn mức độ rối loạn vận động và hỗ trợ theo dõi sự thay đổi theo giai đoạn bệnh.
 
 Thứ hai, đề tài gắn với nội dung học phần. Chỉ đo độ phân tán cho biết chuỗi bước chân dao động nhiều hay ít, nhưng chưa cho biết sự dao động liên quan đến nhiễu ngẫu nhiên lớn hơn hay sự thay đổi trong mức phụ thuộc giữa các bước kế tiếp. Mô hình AR(1) và Ornstein--Uhlenbeck (OU), biểu diễn hệ động lực quanh trạng thái cân bằng có tác động của nhiễu, tạo cơ sở để định lượng riêng tốc độ kéo về và cường độ nhiễu.
 
@@ -12,7 +12,7 @@ Thứ ba, dữ liệu phù hợp và sẵn có. Bộ dữ liệu công khai trê
 
 \subsection{Nghiên cứu liên quan}
 
-Các nghiên cứu trước xác định biến thiên stride-to-stride là một đặc điểm đáng chú ý của dáng đi ở người mắc Parkinson. Hausdorff và cộng sự ghi nhận biến thiên stride tăng rõ ở người Parkinson có freezing so với người không freezing; các tổng quan tiếp theo cũng cho thấy độ lớn biến thiên thường tăng theo mức độ nặng bệnh. Frenkel-Toledo và cộng sự cho thấy tốc độ đi có liên hệ nhỏ nhưng có ý nghĩa với biến thiên thời gian stride, trong khi biến thiên thời gian swing không thay đổi đáng kể \cite{hausdorff1998,hausdorff2003,hausdorff2009,frenkel2005}. Do đó, tốc độ đi cần được kiểm soát khi so sánh nhóm; mức độ nặng lâm sàng được khảo sát riêng trong nhóm Parkinson vì thang Hoehn--Yahr không áp dụng cho nhóm đối chứng.
+Các nghiên cứu trước xác định sự biến thiên giữa các chu kỳ bước liên tiếp là một đặc điểm đáng chú ý của dáng đi ở người mắc Parkinson \cite{hausdorff1998}. Hausdorff và cộng sự ghi nhận mức biến thiên chu kỳ bước tăng rõ ở người bệnh có hiện tượng đông cứng dáng đi (\textit{freezing of gait}) so với người không gặp tình trạng này \cite{hausdorff2003}; các tổng quan tiếp theo cũng cho thấy độ lớn biến thiên thường tăng theo mức độ nặng của bệnh \cite{hausdorff2009}. Bên cạnh đó, Frenkel-Toledo và cộng sự chỉ ra rằng tốc độ đi có liên hệ nhỏ nhưng có ý nghĩa với biến thiên thời gian chu kỳ bước, trong khi biến thiên thời gian pha vung (khoảng thời gian bàn chân nhấc khỏi mặt đất) hầu như không thay đổi theo tốc độ \cite{frenkel2005}. Do đó, tốc độ đi cần được kiểm soát khi so sánh hai nhóm; còn mức độ nặng lâm sàng được khảo sát riêng trong nhóm Parkinson vì thang Hoehn--Yahr không áp dụng cho nhóm đối chứng.
 
 Các kết quả này đặt ra yêu cầu xem xét đồng thời mức biến thiên sau hiệu chỉnh tốc độ đi, sự phụ thuộc giữa các chu kỳ kề nhau và khả năng mô hình AR(1)/OU mô tả động lực đó trên thang vật lý. Nghiên cứu cũng khảo sát mối liên hệ giữa các chỉ số dáng đi với giai đoạn Hoehn--Yahr. Những vấn đề này được cụ thể hóa thành bốn câu hỏi nghiên cứu ở Mục~\ref{sec:rq}.
 

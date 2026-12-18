@@ -8,7 +8,7 @@
 
 Nghiên cứu này sử dụng cơ sở dữ liệu \textit{Gait in Parkinson's Disease} trên PhysioNet, gồm 165 bản ghi lượt đi thông thường có tín hiệu lực bàn chân \cite{physionet2008}. Sau khi loại cặp bản ghi trùng nội dung nhưng khác nhãn (JuCo26 và JuPt01), tập phân tích chính còn 163 người, gồm 71 người đối chứng và 92 người mắc Parkinson. Tập đủ 165 người được giữ lại để kiểm tra độ nhạy.
 
-Các biến nhân trắc và lâm sàng được khai thác từ tệp \texttt{demographics.txt} đi kèm bộ dữ liệu gốc, gồm tuổi (Age), giới tính (Gender), chiều cao, cân nặng, tốc độ đi lượt thường (\texttt{Speed\_01}), giai đoạn Hoehn--Yahr, điểm UPDRS, UPDRSM và TUAG. Các biến này được dùng theo mức độ sẵn có của từng người; tốc độ đi được đưa vào mô hình hiệu chỉnh theo kế hoạch phân tích.
+Bên cạnh các bản ghi tín hiệu lực bàn chân, kho dữ liệu PhysioNet \cite{physionet2008} cung cấp kèm bảng thông tin nhân trắc và lâm sàng của từng người tham gia (tệp \texttt{demographics.txt}), bao gồm tuổi, giới tính, chiều cao, cân nặng, tốc độ đi lượt thường, giai đoạn Hoehn--Yahr, điểm UPDRS, UPDRSM và thời gian bài kiểm tra TUAG. Các biến này được ghép theo mã định danh và sử dụng theo mức độ sẵn có của từng người; trong đó tuổi, giới tính và tốc độ đi được đưa vào mô hình hồi quy hiệu chỉnh ở Chương 4.
 
 \subsection{Quy mô và đơn vị quan sát}
 
@@ -116,7 +116,7 @@ DFA $\alpha$ & Số mũ dao động khử xu hướng & Không đơn vị \\
 $\kappa$ & Tốc độ kéo về của OU & $\mathrm{stride}^{-1}$ \\
 $\tau$ & Thời gian đặc trưng của OU & $\mathrm{stride}$ \\
 $s_\varepsilon$ & Độ lệch chuẩn nhiễu của AR(1) & giây \\
-$\sigma$ & Hệ số khuếch tán của OU & $\mathrm{giây}/\sqrt{\mathrm{stride}}$ \\
+$\sigma$ & Hệ số khuếch tán của OU & $\text{giây}/\sqrt{\mathrm{stride}}$ \\
 \bottomrule
 \end{tabularx}
 \end{table}

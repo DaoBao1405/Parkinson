@@ -32,7 +32,6 @@ Parkinson/
 ├── analysis_outputs/
 │   └── results/                 # Bảng kết quả CSV, báo cáo tổng hợp và 5 biểu đồ PNG
 ├── report_latex/                # Mã nguồn LaTeX hoàn chỉnh của báo cáo (biên dịch bằng XeLaTeX)
-├── Bao_cao_Parkinson_LaTeX_Final.zip  # Gói LaTeX sạch sẵn sàng tải lên Overleaf / Prism
 └── requirements.txt             # Thư viện Python cần thiết
 ```
 
@@ -58,4 +57,4 @@ python -m gait_pipeline.visualize
 ```
 
 ### Biên dịch báo cáo LaTeX
-Tải tệp `Bao_cao_Parkinson_LaTeX_Final.zip` (hoặc thư mục `report_latex/`) lên **Overleaf** / **Prism** và biên dịch `main.tex` với trình biên dịch **XeLaTeX**.
+Tải thư mục `report_latex/` lên **Overleaf** / **Prism** và biên dịch `main.tex` với trình biên dịch **XeLaTeX**.
