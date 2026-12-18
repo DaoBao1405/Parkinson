@@ -7,24 +7,11 @@ __pycache__/
 
 # Virtual environments
 .venv/
-.venv-adf/
 venv/
 env/
 
 # Raw PhysioNet archive (download directly from PhysioNet gaitpdb v1.0.0)
 parkinson_raw_01.zip
-
-# LaTeX build artifacts
-report_latex/*.aux
-report_latex/*.log
-report_latex/*.out
-report_latex/*.toc
-report_latex/*.lof
-report_latex/*.lot
-report_latex/*.fls
-report_latex/*.fdb_latexmk
-report_latex/*.synctex.gz
-report_latex/*.blg
 
 # OS junk
 Thumbs.db
